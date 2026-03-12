@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KOUSHIK BARMAN — The Digital Visionary</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;700&family=Orbitron:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --void: #02020A;
+      --deep: #05050F;
+      --violet: #7B2FFF;
+      --magenta: #FF2D78;
+      --gold: #FFD700;
+      --aqua: #00FFEA;
+      --white: #F8F8FF;
+      --dim: #6B6B8A;
+      --card: rgba(255, 255, 255, 0.03);
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--void);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ═══ LOADING SCREEN ═══ */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--void);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 32px;
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    #loader.done {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05)
+    }
+
+    .loader-name {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(32px, 6vw, 72px);
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, var(--violet), var(--magenta), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: nameGlow 2s ease infinite alternate;
+    }
+
+    @keyframes nameGlow {
+      from {
+        filter: drop-shadow(0 0 20px rgba(123, 47, 255, .5))
+      }
+
+      to {
+        filter: drop-shadow(0 0 60px rgba(255, 45, 120, .8))
+      }
+    }
+
+    .loader-bar-wrap {
+      width: 300px;
+      height: 2px;
+      background: rgba(255, 255, 255, .1)
+    }
+
+    .loader-bar {
+      height: 100%;
+      background: linear-gradient(to right, var(--violet), var(--magenta), var(--gold));
+      width: 0;
+      transition: width .05s linear
+    }
+
+    .loader-pct {
+      font-family: 'Orbitron', monospace;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: var(--dim);
+    }
+
+    /* ═══ PARTICLE CANVAS ═══ */
+    #universe {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ═══ CUSTOM CURSOR ═══ */
+    #cur-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: var(--aqua);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px var(--aqua), 0 0 20px rgba(0, 255, 234, .5);
+      transition: transform .1s;
+    }
+
+    #cur-aura {
+      position: fixed;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(0, 255, 234, .3);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99997;
+      transform: translate(-50%, -50%);
+      transition: transform .6s cubic-bezier(.25, .46, .45, .94), width .3s, height .3s, border-color .3s;
+    }
+
+    body.hov #cur-dot {
+      transform: translate(-50%, -50%) scale(5);
+      background: rgba(0, 255, 234, .15);
+      box-shadow: none
+    }
+
+    body.hov #cur-aura {
+      width: 80px;
+      height: 80px;
+      border-color: var(--aqua)
+    }
+
+    /* ═══ SCROLL PROGRESS ═══ */
+    #sprog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      z-index: 9999;
+      background: linear-gradient(to right, var(--violet), var(--magenta), var(--gold), var(--aqua));
+      box-shadow: 0 0 16px rgba(123, 47, 255, .8);
+      transition: width .1s;
+    }
+
+    /* ═══ NAV ═══ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9000;
+      padding: 28px 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all .5s;
+    }
+
+    nav.glass {
+      background: rgba(2, 2, 10, .75);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(123, 47, 255, .2);
+      padding: 20px 72px;
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 4px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--violet), var(--aqua));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--aqua)
+    }
+
+    .nav-hire {
+      font-family: 'Orbitron', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 12px 28px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--violet);
+      color: var(--white);
+      transition: color .3s;
+    }
+
+    .nav-hire::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      transform: translateX(-100%);
+      transition: transform .4s cubic-bezier(.25, .46, .45, .94);
+    }
+
+    .nav-hire:hover {
+      color: var(--white)
+    }
+
+    .nav-hire:hover::before {
+      transform: translateX(0)
+    }
+
+    .nav-hire span {
+      position: relative;
+      z-index: 1
+    }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 72px 80px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Morphing gradient blob */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      animation: blobMorph 12s ease-in-out infinite;
+    }
+
+    .blob1 {
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(123, 47, 255, .25), transparent 70%);
+      top: -200px;
+      right: -200px;
+      animation-delay: 0s;
+    }
+
+    .blob2 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 45, 120, .2), transparent 70%);
+      bottom: -150px;
+      left: -100px;
+      animation-delay: -4s;
+    }
+
+    .blob3 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0, 255, 234, .12), transparent 70%);
+      top: 30%;
+      left: 40%;
+      animation-delay: -8s;
+    }
+
+    @keyframes blobMorph {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      33% {
+        transform: translate(40px, -60px) scale(1.1)
+      }
+
+      66% {
+        transform: translate(-30px, 40px) scale(.9)
+      }
+    }
+
+    /* Floating rings */
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid;
+      pointer-events: none;
+      animation: ringPulse 6s ease-in-out infinite;
+    }
+
+    .ring1 {
+      width: 600px;
+      height: 600px;
+      border-color: rgba(123, 47, 255, .1);
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      animation-delay: 0s
+    }
+
+    .ring2 {
+      width: 800px;
+      height: 800px;
+      border-color: rgba(255, 45, 120, .07);
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      animation-delay: -2s
+    }
+
+    .ring3 {
+      width: 1000px;
+      height: 1000px;
+      border-color: rgba(0, 255, 234, .05);
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      animation-delay: -4s
+    }
+
+    @keyframes ringPulse {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: .6
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 1
+      }
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(123, 47, 255, .1);
+      border: 1px solid rgba(123, 47, 255, .3);
+      padding: 8px 20px;
+      margin-bottom: 40px;
+      font-family: 'Orbitron', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--violet);
+      opacity: 0;
+      animation: riseUp .8s ease .3s forwards;
+      width: fit-content;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--aqua);
+      border-radius: 50%;
+      animation: blink 1.2s ease infinite
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.2
+      }
+    }
+
+    /* MASSIVE hero name */
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(80px, 13vw, 220px);
+      line-height: .85;
+      letter-spacing: -6px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero-name-k {
+      display: block;
+      background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, .6) 60%, rgba(123, 47, 255, .8) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      animation: riseUp .9s ease .4s forwards;
+    }
+
+    .hero-name-b {
+      display: block;
+      -webkit-text-stroke: 2px var(--magenta);
+      color: transparent;
+      text-shadow: 0 0 80px rgba(255, 45, 120, .3);
+      opacity: 0;
+      animation: riseUp .9s ease .55s forwards;
+    }
+
+    .hero-sub {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(11px, 1.5vw, 16px);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 32px;
+      margin-bottom: 56px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      animation: riseUp .8s ease .7s forwards;
+    }
+
+    .sub-line {
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, var(--violet), transparent)
+    }
+
+    .sub-line.r {
+      background: linear-gradient(to left, var(--magenta), transparent)
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--dim);
+      max-width: 520px;
+      margin-bottom: 64px;
+      opacity: 0;
+      animation: riseUp .8s ease .85s forwards;
+    }
+
+    .hero-desc strong {
+      color: var(--white);
+      font-weight: 700
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: riseUp .8s ease 1s forwards;
+    }
+
+    .btn-primary-mega {
+      position: relative;
+      padding: 20px 56px;
+      text-decoration: none;
+      font-family: 'Orbitron', monospace;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--void);
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--violet), var(--magenta), var(--gold));
+      background-size: 200% 200%;
+      animation: gradShift 4s ease infinite;
+      transition: transform .3s, box-shadow .3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @keyframes gradShift {
+      0% {
+        background-position: 0% 50%
+      }
+
+      50% {
+        background-position: 100% 50%
+      }
+
+      100% {
+        background-position: 0% 50%
+      }
+    }
+
+    .btn-primary-mega:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(123, 47, 255, .5)
+    }
+
+    .btn-ghost-mega {
+      padding: 20px 56px;
+      text-decoration: none;
+      font-family: 'Orbitron', monospace;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .2);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color .3s, background .3s, transform .3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost-mega:hover {
+      border-color: var(--aqua);
+      background: rgba(0, 255, 234, .05);
+      transform: translateY(-4px)
+    }
+
+    /* Floating stats — right side */
+    .hero-stats {
+      position: absolute;
+      right: 72px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      animation: riseUp .8s ease 1.1s forwards;
+    }
+
+    .hstat {
+      padding: 24px 32px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-left: 3px solid var(--violet);
+      backdrop-filter: blur(20px);
+      min-width: 220px;
+      transition: border-color .3s, background .3s, transform .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hstat::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(123, 47, 255, .08), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .hstat:hover {
+      border-left-color: var(--aqua);
+      background: rgba(255, 255, 255, .05);
+      transform: translateX(-8px)
+    }
+
+    .hstat:hover::before {
+      opacity: 1
+    }
+
+    .hstat:nth-child(2) {
+      border-left-color: var(--magenta)
+    }
+
+    .hstat:nth-child(3) {
+      border-left-color: var(--gold)
+    }
+
+    .hstat:nth-child(4) {
+      border-left-color: var(--aqua)
+    }
+
+    .hstat-num {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--white), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hstat-unit {
+      font-family: 'Orbitron', monospace;
+      font-size: 18px;
+      color: var(--violet)
+    }
+
+    .hstat-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 6px;
+    }
+
+    /* ═══ MARQUEE ═══ */
+    .mq {
+      overflow: hidden;
+      background: var(--deep);
+      border-top: 1px solid rgba(123, 47, 255, .2);
+      border-bottom: 1px solid rgba(123, 47, 255, .2);
+      padding: 0
+    }
+
+    .mq-track {
+      display: flex;
+      white-space: nowrap;
+      animation: mq 22s linear infinite
+    }
+
+    .mq-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+    }
+
+    .mq-word {
+      padding: 22px 36px;
+      font-family: 'Orbitron', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--dim);
+      transition: color .3s;
+    }
+
+    .mq-word.v {
+      color: var(--violet)
+    }
+
+    .mq-word.m {
+      color: var(--magenta)
+    }
+
+    .mq-word.a {
+      color: var(--aqua)
+    }
+
+    .mq-word.g {
+      color: var(--gold)
+    }
+
+    .mq-sep {
+      color: rgba(255, 255, 255, .1);
+      padding: 0 4px;
+      font-size: 18px
+    }
+
+    @keyframes mq {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ═══ SECTION COMMONS ═══ */
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Orbitron', monospace;
+      font-size: 9px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 24px;
+    }
+
+    .sec-badge::before {
+      content: '◈';
+      color: var(--aqua)
+    }
+
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(48px, 6vw, 96px);
+      line-height: .95;
+      letter-spacing: -3px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .sec-title .v {
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sec-title .a {
+      color: var(--aqua)
+    }
+
+    .sec-title .g {
+      color: var(--gold)
+    }
+
+    .sec-title .out {
+      -webkit-text-stroke: 2px var(--magenta);
+      color: transparent
+    }
+
+    /* ═══ ABOUT ═══ */
+    .about {
+      padding: 160px 72px;
+      position: relative;
+      z-index: 1;
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 120px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      aspect-ratio: 1;
+    }
+
+    .about-hex-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Huge monogram */
+    .about-mono {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 280px;
+      line-height: 1;
+      background: linear-gradient(135deg, rgba(123, 47, 255, .15), rgba(255, 45, 120, .1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: rotateGlow 20s linear infinite;
+    }
+
+    @keyframes rotateGlow {
+
+      0%,
+      100% {
+        filter: hue-rotate(0deg)
+      }
+
+      50% {
+        filter: hue-rotate(60deg)
+      }
+    }
+
+    /* Concentric circles */
+    .about-rings {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .ar {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid;
+      animation: arSpin 20s linear infinite;
+    }
+
+    .ar1 {
+      width: 80%;
+      height: 80%;
+      border-color: rgba(123, 47, 255, .2)
+    }
+
+    .ar2 {
+      width: 65%;
+      height: 65%;
+      border-color: rgba(255, 45, 120, .15);
+      animation-direction: reverse;
+      animation-duration: 15s
+    }
+
+    .ar3 {
+      width: 50%;
+      height: 50%;
+      border-color: rgba(0, 255, 234, .1)
+    }
+
+    .ar4 {
+      width: 35%;
+      height: 35%;
+      border-color: rgba(255, 215, 0, .12);
+      animation-direction: reverse;
+      animation-duration: 10s
+    }
+
+    @keyframes arSpin {
+      from {
+        transform: rotate(0deg)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* Orbiting dots */
+    .orb-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+    }
+
+    .orb-dot::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      animation: orbPing 2s ease infinite;
+    }
+
+    @keyframes orbPing {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1
+      }
+
+      100% {
+        transform: translate(-50%, -50%) scale(3);
+        opacity: 0
+      }
+    }
+
+    /* SKILL RADIAL BARS */
+    .skill-radials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .skill-radial {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 32px 20px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .06);
+      transition: background .3s, border-color .3s, transform .3s;
+    }
+
+    .skill-radial:hover {
+      background: rgba(123, 47, 255, .08);
+      border-color: rgba(123, 47, 255, .3);
+      transform: translateY(-4px)
+    }
+
+    .skill-radial svg {
+      width: 80px;
+      height: 80px
+    }
+
+    .skill-circle-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, .06);
+      stroke-width: 4
+    }
+
+    .skill-circle-fill {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.5s cubic-bezier(.25, .46, .45, .94)
+    }
+
+    .skill-radial-pct {
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--white)
+    }
+
+    .skill-radial-name {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-align: center
+    }
+
+    .about-text {
+      font-size: 17px;
+      line-height: 2;
+      color: var(--dim);
+      margin-bottom: 24px
+    }
+
+    .about-text strong {
+      color: var(--white);
+      font-weight: 600
+    }
+
+    .about-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(123, 47, 255, .15), rgba(255, 45, 120, .1));
+      border: 1px solid rgba(123, 47, 255, .3);
+      padding: 16px 24px;
+      margin-top: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .hl-icon {
+      font-size: 20px
+    }
+
+    /* ═══ WORK ═══ */
+    .work {
+      padding: 160px 72px;
+      position: relative;
+      z-index: 1
+    }
+
+    .work-inner {
+      max-width: 1600px;
+      margin: 0 auto
+    }
+
+    .work-head {
+      margin-bottom: 80px
+    }
+
+    /* Mega project cards */
+    .proj-mega {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-bottom: 2px;
+    }
+
+    .proj-mega:nth-child(even) {
+      direction: rtl
+    }
+
+    .proj-mega:nth-child(even)>* {
+      direction: ltr
+    }
+
+    .proj-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .05);
+      transition: border-color .5s;
+      cursor: none;
+      min-height: 400px;
+    }
+
+    .proj-card:hover {
+      border-color: rgba(123, 47, 255, .4)
+    }
+
+    /* Gradient bg that shifts on hover */
+    .proj-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--bg1, #0d0d1a), var(--bg2, #1a0d1a));
+      transition: transform .7s cubic-bezier(.25, .46, .45, .94);
+    }
+
+    .proj-card:hover .proj-bg {
+      transform: scale(1.05)
+    }
+
+    /* Glow overlay */
+    .proj-glow {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .5s;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(123, 47, 255, .2) 0%, transparent 60%);
+    }
+
+    .proj-card:hover .proj-glow {
+      opacity: 1
+    }
+
+    /* Abstract art shapes inside cards */
+    .proj-art {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: .3;
+      transition: opacity .5s, transform .7s;
+    }
+
+    .proj-card:hover .proj-art {
+      opacity: .6;
+      transform: scale(1.05)
+    }
+
+    .proj-content {
+      position: absolute;
+      inset: 0;
+      padding: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(to top, rgba(2, 2, 10, .95) 0%, rgba(2, 2, 10, .4) 60%, transparent 100%);
+    }
+
+    .proj-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .proj-tag {
+      font-family: 'Orbitron', monospace;
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      color: rgba(255, 255, 255, .5);
+      transition: border-color .3s, color .3s;
+    }
+
+    .proj-card:hover .proj-tag {
+      border-color: rgba(123, 47, 255, .5);
+      color: var(--violet)
+    }
+
+    .proj-info {}
+
+    .proj-num {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 80px;
+      line-height: 1;
+      color: rgba(255, 255, 255, .04);
+      margin-bottom: -16px;
+    }
+
+    .proj-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(28px, 3.5vw, 52px);
+      color: var(--white);
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+      transition: color .3s;
+    }
+
+    .proj-card:hover .proj-name {
+      color: var(--aqua)
+    }
+
+    .proj-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--dim);
+      max-width: 400px
+    }
+
+    .proj-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      margin-top: 24px;
+    }
+
+    .proj-result {
+      font-family: 'Orbitron', monospace;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    .proj-arrow-btn {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--dim);
+      transition: border-color .3s, color .3s, background .3s, transform .4s;
+    }
+
+    .proj-card:hover .proj-arrow-btn {
+      border-color: var(--aqua);
+      color: var(--aqua);
+      background: rgba(0, 255, 234, .08);
+      transform: rotate(-45deg);
+    }
+
+    /* FEATURED WIDE CARD */
+    .proj-wide {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .05);
+      transition: border-color .5s;
+      cursor: none;
+      min-height: 500px;
+      margin-bottom: 2px;
+    }
+
+    .proj-wide:hover {
+      border-color: rgba(255, 215, 0, .4)
+    }
+
+    .proj-wide .proj-bg {
+      background: linear-gradient(135deg, #0A0614, #140A0A, #060F0A)
+    }
+
+    .proj-wide .proj-content {
+      padding: 72px 80px
+    }
+
+    .proj-wide .proj-name {
+      font-size: clamp(40px, 5vw, 80px)
+    }
+
+    .proj-wide:hover .proj-name {
+      color: var(--gold)
+    }
+
+    /* ═══ SERVICES ═══ */
+    .services {
+      padding: 160px 72px;
+      background: var(--deep);
+      border-top: 1px solid rgba(255, 255, 255, .04);
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+      position: relative;
+      z-index: 1;
+    }
+
+    .services-inner {
+      max-width: 1600px;
+      margin: 0 auto
+    }
+
+    .services-title-wrap {
+      margin-bottom: 80px
+    }
+
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px
+    }
+
+    .svc-card {
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .05);
+      padding: 64px 48px;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+      transition: background .4s, border-color .4s, transform .4s;
+    }
+
+    .svc-card:hover {
+      background: rgba(123, 47, 255, .08);
+      border-color: rgba(123, 47, 255, .3);
+      transform: translateY(-8px);
+    }
+
+    /* Animated gradient border on hover */
+    .svc-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(135deg, var(--violet), var(--magenta), var(--gold), var(--aqua));
+      border-radius: 0;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .svc-card:hover::before {
+      opacity: 1
+    }
+
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      inset: 1px;
+      background: var(--deep);
+      z-index: -1;
+      transition: background .4s;
+    }
+
+    .svc-card:hover::after {
+      background: #0a0a18
+    }
+
+    .svc-num {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--dim);
+      margin-bottom: 32px;
+    }
+
+    .svc-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 32px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svc-icon-wrap svg {
+      width: 100%;
+      height: 100%
+    }
+
+    .svc-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--white);
+      margin-bottom: 16px;
+      transition: color .3s;
+    }
+
+    .svc-card:hover .svc-name {
+      color: var(--aqua)
+    }
+
+    .svc-desc {
+      font-size: 14px;
+      line-height: 2;
+      color: var(--dim);
+      margin-bottom: 32px
+    }
+
+    .svc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 40px
+    }
+
+    .svc-li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, .5);
+      transition: color .3s;
+    }
+
+    .svc-card:hover .svc-li {
+      color: var(--white)
+    }
+
+    .svc-li::before {
+      content: '→';
+      color: var(--violet);
+      font-size: 14px;
+      flex-shrink: 0
+    }
+
+    .svc-price {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      background: linear-gradient(135deg, var(--white), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .svc-price small {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dim);
+      -webkit-text-fill-color: var(--dim);
+      margin-top: 4px;
+    }
+
+    /* ═══ TESTIMONIALS ═══ */
+    .testi {
+      padding: 160px 72px;
+      position: relative;
+      z-index: 1
+    }
+
+    .testi-inner {
+      max-width: 1600px;
+      margin: 0 auto
+    }
+
+    /* BIG quote display */
+    .testi-featured {
+      padding: 80px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .06);
+      margin-bottom: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testi-featured::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 400px;
+      line-height: .8;
+      position: absolute;
+      top: -40px;
+      left: -20px;
+      background: linear-gradient(135deg, rgba(123, 47, 255, .15), rgba(255, 45, 120, .08));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      pointer-events: none;
+    }
+
+    .tf-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(22px, 3vw, 36px);
+      line-height: 1.6;
+      color: var(--white);
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 48px;
+    }
+
+    .tf-author {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 1
+    }
+
+    .tf-av {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .tf-stars {
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 4px;
+      margin-bottom: 6px
+    }
+
+    .tf-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--white)
+    }
+
+    .tf-role {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 4px
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px
+    }
+
+    .tc {
+      padding: 56px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .06);
+      transition: background .3s, border-color .3s;
+    }
+
+    .tc:hover {
+      background: rgba(255, 45, 120, .05);
+      border-color: rgba(255, 45, 120, .2)
+    }
+
+    .tc-stars {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 3px;
+      margin-bottom: 24px
+    }
+
+    .tc-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+
+    .tc-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, .06)
+    }
+
+    .tc-av {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, rgba(123, 47, 255, .5), rgba(255, 45, 120, .5));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    }
+
+    .tc-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px
+    }
+
+    .tc-role {
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 3px
+    }
+
+    /* ═══ CONTACT ═══ */
+    .contact {
+      padding: 160px 72px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* BIG bg text */
+    .contact-ghost {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(100px, 18vw, 280px);
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: linear-gradient(135deg, rgba(123, 47, 255, .06), rgba(255, 45, 120, .04));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      pointer-events: none;
+      letter-spacing: -8px;
+    }
+
+    .contact-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1
+    }
+
+    .contact-mega-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(64px, 10vw, 160px);
+      line-height: .85;
+      letter-spacing: -5px;
+      text-transform: uppercase;
+      margin-bottom: 80px;
+      text-align: center;
+    }
+
+    .cmt-1 {
+      display: block;
+      background: linear-gradient(to right, var(--violet), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cmt-2 {
+      display: block;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, .2);
+      color: transparent;
+    }
+
+    .cmt-3 {
+      display: block;
+      color: var(--gold)
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2px
+    }
+
+    .contact-left {
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .06);
+      padding: 72px;
+    }
+
+    .cl-head {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 48px;
+    }
+
+    .ci {
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      display: flex;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .ci:last-child {
+      border: none
+    }
+
+    .ci-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(123, 47, 255, .2), rgba(255, 45, 120, .1));
+      border: 1px solid rgba(123, 47, 255, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--violet);
+    }
+
+    .ci-label {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 8px;
+      font-family: 'Orbitron', monospace
+    }
+
+    .ci-val {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      text-decoration: none;
+      transition: color .3s
+    }
+
+    .ci-val:hover {
+      color: var(--aqua)
+    }
+
+    /* availability big banner */
+    .avail-banner {
+      margin-top: 48px;
+      padding: 24px 32px;
+      background: linear-gradient(135deg, rgba(0, 255, 234, .08), rgba(123, 47, 255, .08));
+      border: 1px solid rgba(0, 255, 234, .3);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avail-pulse {
+      width: 12px;
+      height: 12px;
+      background: var(--aqua);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--aqua);
+      animation: ap 1.5s ease infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes ap {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 255, 234, .5)
+      }
+
+      50% {
+        box-shadow: 0 0 0 12px rgba(0, 255, 234, 0)
+      }
+    }
+
+    .avail-text {
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--aqua)
+    }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .06);
+      padding: 72px;
+    }
+
+    .cf {
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .cf-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px
+    }
+
+    .cf-f {
+      background: rgba(255, 255, 255, .03);
+      border-bottom: 2px solid rgba(255, 255, 255, .08);
+      transition: border-color .3s, background .3s;
+      overflow: hidden;
+    }
+
+    .cf-f:focus-within {
+      border-color: var(--violet);
+      background: rgba(123, 47, 255, .05)
+    }
+
+    .cf-f label {
+      display: block;
+      padding: 16px 20px 4px;
+      font-family: 'Orbitron', monospace;
+      font-size: 8px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--dim);
+      transition: color .3s;
+    }
+
+    .cf-f:focus-within label {
+      color: var(--violet)
+    }
+
+    .cf-f input,
+    .cf-f textarea,
+    .cf-f select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 8px 20px 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      color: var(--white);
+      outline: none;
+      appearance: none;
+    }
+
+    .cf-f select option {
+      background: #0a0a18
+    }
+
+    .cf-f textarea {
+      height: 140px;
+      resize: none
+    }
+
+    .cf-submit {
+      margin-top: 8px;
+      padding: 24px;
+      border: none;
+      background: linear-gradient(135deg, var(--violet), var(--magenta), var(--gold));
+      background-size: 200% 200%;
+      animation: gradShift 4s ease infinite;
+      color: var(--void);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: transform .3s, box-shadow .3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .cf-submit:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 60px rgba(123, 47, 255, .4)
+    }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--void);
+      border-top: 1px solid rgba(123, 47, 255, .2);
+      padding: 64px 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .f-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: -1px;
+    }
+
+    .f-logo .v {
+      background: linear-gradient(135deg, var(--violet), var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .f-copy {
+      font-family: 'Orbitron', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-align: center;
+      line-height: 2;
+    }
+
+    .f-socials {
+      display: flex;
+      gap: 24px;
+      justify-content: flex-end
+    }
+
+    .f-soc {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: border-color .3s, background .3s, transform .3s;
+      text-decoration: none;
+      color: var(--dim);
+    }
+
+    .f-soc:hover {
+      border-color: var(--violet);
+      background: rgba(123, 47, 255, .1);
+      color: var(--violet);
+      transform: translateY(-4px)
+    }
+
+    /* ═══ ANIMATIONS ═══ */
+    @keyframes riseUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity .9s ease, transform .9s ease
+    }
+
+    .reveal.on {
+      opacity: 1;
+      transform: none
+    }
+
+    /* ═══ MOBILE ═══ */
+    @media(max-width:1024px) {
+      nav {
+        padding: 20px 24px
+      }
+
+      .nav-links,
+      .nav-hire {
+        display: none
+      }
+
+      .hero {
+        padding: 120px 24px 60px
+      }
+
+      .hero-stats {
+        display: none
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        padding: 80px 24px;
+        gap: 60px
+      }
+
+      .about-visual {
+        display: none
+      }
+
+      .work {
+        padding: 80px 24px
+      }
+
+      .proj-mega {
+        grid-template-columns: 1fr
+      }
+
+      .proj-wide .proj-content {
+        padding: 48px
+      }
+
+      .services {
+        padding: 80px 24px
+      }
+
+      .svc-grid {
+        grid-template-columns: 1fr
+      }
+
+      .testi {
+        padding: 80px 24px
+      }
+
+      .testi-grid {
+        grid-template-columns: 1fr
+      }
+
+      .contact {
+        padding: 80px 24px
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .cf-group {
+        grid-template-columns: 1fr
+      }
+
+      footer {
+        padding: 40px 24px
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        text-align: center
+      }
+
+      .f-socials {
+        justify-content: center
+      }
+
+      .hero-name {
+        letter-spacing: -3px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-name">KOUSHIK BARMAN</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="lbar"></div>
+    </div>
+    <div class="loader-pct" id="lpct">0%</div>
+  </div>
+
+  <!-- PARTICLE UNIVERSE -->
+  <canvas id="universe"></canvas>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="sprog"></div>
+
+  <!-- CURSOR -->
+  <div id="cur-dot"></div>
+  <div id="cur-aura"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">KB</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-hire"><span>Hire Me</span></a>
+  </nav>
+
+  <!-- ═════════════════ HERO ═════════════════ -->
+  <section class="hero" id="home">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+    <div class="ring ring1"></div>
+    <div class="ring ring2"></div>
+    <div class="ring ring3"></div>
+
+    <div class="hero-tag">
+      <span class="tag-dot"></span>
+      Digital Visionary · Available Worldwide
+    </div>
+
+    <h1 class="hero-name">
+      <span class="hero-name-k">KOUSHIK</span>
+      <span class="hero-name-b">BARMAN</span>
+    </h1>
+
+    <div class="hero-sub">
+      <div class="sub-line"></div>
+      Creative Director & Digital Architect
+      <div class="sub-line r"></div>
+    </div>
+
+    <p class="hero-desc">
+      I don't just build websites.<br>
+      I build <strong>digital empires</strong> — experiences so captivating,
+      so <strong>technically flawless</strong>, so strategically powerful
+      that they become the <strong>unfair advantage</strong> your brand deserves.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#work" class="btn-primary-mega">
+        Explore My Universe <span>✦</span>
+      </a>
+      <a href="#contact" class="btn-ghost-mega">
+        Let's Collaborate <span>→</span>
+      </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="hero-stats">
+      <div class="hstat">
+        <div><span class="hstat-num" data-to="90">0</span><span class="hstat-unit">+</span></div>
+        <div class="hstat-label">Projects Shipped</div>
+      </div>
+      <div class="hstat">
+        <div><span class="hstat-num" data-to="7">0</span><span class="hstat-unit">yr</span></div>
+        <div class="hstat-label">Years of Mastery</div>
+      </div>
+      <div class="hstat">
+        <div><span class="hstat-num" data-to="40">0</span><span class="hstat-unit">+</span></div>
+        <div class="hstat-label">Brands Elevated</div>
+      </div>
+      <div class="hstat">
+        <div><span class="hstat-num" data-to="99">0</span><span class="hstat-unit">%</span></div>
+        <div class="hstat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="mq">
+    <div class="mq-track">
+      <div class="mq-item">
+        <span class="mq-word v">KOUSHIK BARMAN</span><span class="mq-sep">✦</span>
+        <span class="mq-word">WEB DESIGN</span><span class="mq-sep">✦</span>
+        <span class="mq-word a">UI / UX</span><span class="mq-sep">✦</span>
+        <span class="mq-word">FULL STACK</span><span class="mq-sep">✦</span>
+        <span class="mq-word m">BRAND IDENTITY</span><span class="mq-sep">✦</span>
+        <span class="mq-word">MOTION DESIGN</span><span class="mq-sep">✦</span>
+        <span class="mq-word g">CREATIVE DIRECTION</span><span class="mq-sep">✦</span>
+        <span class="mq-word">REACT & NEXT.JS</span><span class="mq-sep">✦</span>
+      </div>
+      <div class="mq-item">
+        <span class="mq-word v">KOUSHIK BARMAN</span><span class="mq-sep">✦</span>
+        <span class="mq-word">WEB DESIGN</span><span class="mq-sep">✦</span>
+        <span class="mq-word a">UI / UX</span><span class="mq-sep">✦</span>
+        <span class="mq-word">FULL STACK</span><span class="mq-sep">✦</span>
+        <span class="mq-word m">BRAND IDENTITY</span><span class="mq-sep">✦</span>
+        <span class="mq-word">MOTION DESIGN</span><span class="mq-sep">✦</span>
+        <span class="mq-word g">CREATIVE DIRECTION</span><span class="mq-sep">✦</span>
+        <span class="mq-word">REACT & NEXT.JS</span><span class="mq-sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═════════════════ ABOUT ═════════════════ -->
+  <section id="about" style="position:relative;z-index:1">
+    <div class="about">
+      <!-- Visual -->
+      <div class="about-visual reveal">
+        <div class="about-hex-bg">
+          <div class="about-mono">KB</div>
+        </div>
+        <div class="about-rings">
+          <div class="ar ar1"></div>
+          <div class="ar ar2"></div>
+          <div class="ar ar3"></div>
+          <div class="ar ar4"></div>
+        </div>
+        <!-- Radial skill bars below the visual -->
+        <div class="skill-radials" style="margin-top:320px">
+          <div class="skill-radial">
+            <svg viewBox="0 0 80 80">
+              <circle class="skill-circle-bg" cx="40" cy="40" r="34" />
+              <circle class="skill-circle-fill" cx="40" cy="40" r="34" stroke="url(#g1)" stroke-dasharray="213.6"
+                stroke-dashoffset="213.6" data-dash="10.7" transform="rotate(-90 40 40)" />
+              <text class="skill-radial-pct" x="40" y="44" text-anchor="middle" font-size="14" font-family="Orbitron"
+                fill="white" font-weight="700">95%</text>
+              <defs>
+                <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7B2FFF" />
+                  <stop offset="100%" stop-color="#00FFEA" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="skill-radial-name">UI / UX</div>
+          </div>
+          <div class="skill-radial">
+            <svg viewBox="0 0 80 80">
+              <circle class="skill-circle-bg" cx="40" cy="40" r="34" />
+              <circle class="skill-circle-fill" cx="40" cy="40" r="34" stroke="url(#g2)" stroke-dasharray="213.6"
+                stroke-dashoffset="213.6" data-dash="21.36" transform="rotate(-90 40 40)" />
+              <text class="skill-radial-pct" x="40" y="44" text-anchor="middle" font-size="14" font-family="Orbitron"
+                fill="white" font-weight="700">90%</text>
+              <defs>
+                <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FF2D78" />
+                  <stop offset="100%" stop-color="#FFD700" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="skill-radial-name">React / Next</div>
+          </div>
+          <div class="skill-radial">
+            <svg viewBox="0 0 80 80">
+              <circle class="skill-circle-bg" cx="40" cy="40" r="34" />
+              <circle class="skill-circle-fill" cx="40" cy="40" r="34" stroke="url(#g3)" stroke-dasharray="213.6"
+                stroke-dashoffset="213.6" data-dash="25.63" transform="rotate(-90 40 40)" />
+              <text class="skill-radial-pct" x="40" y="44" text-anchor="middle" font-size="14" font-family="Orbitron"
+                fill="white" font-weight="700">88%</text>
+              <defs>
+                <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#FFD700" />
+                  <stop offset="100%" stop-color="#FF2D78" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="skill-radial-name">Branding</div>
+          </div>
+          <div class="skill-radial">
+            <svg viewBox="0 0 80 80">
+              <circle class="skill-circle-bg" cx="40" cy="40" r="34" />
+              <circle class="skill-circle-fill" cx="40" cy="40" r="34" stroke="url(#g4)" stroke-dasharray="213.6"
+                stroke-dashoffset="213.6" data-dash="42.72" transform="rotate(-90 40 40)" />
+              <text class="skill-radial-pct" x="40" y="44" text-anchor="middle" font-size="14" font-family="Orbitron"
+                fill="white" font-weight="700">80%</text>
+              <defs>
+                <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00FFEA" />
+                  <stop offset="100%" stop-color="#7B2FFF" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="skill-radial-name">Motion</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="reveal" style="transition-delay:.2s">
+        <div class="sec-badge">About Me</div>
+        <h2 class="sec-title">
+          I am<br>
+          <span class="v">Koushik</span><br>
+          <span class="out">Barman</span>
+        </h2>
+        <p class="about-text" style="margin-top:32px">
+          A <strong>Digital Architect</strong> and <strong>Creative Visionary</strong> with 7+ years of
+          crafting pixel-perfect, high-converting digital experiences. I live at the intersection of
+          <strong>art, technology, and strategy</strong>.
+        </p>
+        <p class="about-text">
+          Based in India, working globally. My clients range from bold startups disrupting industries
+          to Fortune-500 brands seeking their next <strong>defining digital moment</strong>.
+        </p>
+        <p class="about-text">
+          I believe extraordinary design is not decoration — it's a <strong>business weapon</strong>.
+          Every project I touch becomes a conversion machine wrapped in world-class aesthetics.
+        </p>
+        <div class="about-highlight">
+          <span class="hl-icon">⚡</span>
+          Average client results: <strong style="color:var(--gold);margin:0 8px">3.8x ROI</strong> within 90 days of
+          launch
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════ WORK ═════════════════ -->
+  <section class="work" id="work">
+    <div class="work-inner">
+      <div class="work-head reveal">
+        <div class="sec-badge">Selected Work</div>
+        <h2 class="sec-title">
+          Work that<br><span class="v">blows</span><br><span class="a">minds.</span>
+        </h2>
+      </div>
+
+      <!-- WIDE FEATURED -->
+      <div class="proj-wide reveal">
+        <div class="proj-bg">
+          <!-- SVG abstract art -->
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.2" viewBox="0 0 1200 500"
+            preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="rg1" cx="70%" cy="50%">
+                <stop offset="0%" stop-color="#7B2FFF" stop-opacity=".8" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+              <radialGradient id="rg2" cx="30%" cy="50%">
+                <stop offset="0%" stop-color="#FFD700" stop-opacity=".4" />
+                <stop offset="100%" stop-color="transparent" />
+              </radialGradient>
+            </defs>
+            <circle cx="840" cy="250" r="300" fill="url(#rg1)" />
+            <circle cx="360" cy="250" r="200" fill="url(#rg2)" />
+            <polygon points="600,50 900,450 300,450" fill="none" stroke="#7B2FFF" stroke-width="1" opacity=".3" />
+            <circle cx="600" cy="250" r="180" fill="none" stroke="#FFD700" stroke-width="1" opacity=".2" />
+            <line x1="0" y1="250" x2="1200" y2="250" stroke="rgba(255,255,255,.08)" stroke-width="1" />
+            <line x1="600" y1="0" x2="600" y2="500" stroke="rgba(255,255,255,.08)" stroke-width="1" />
+          </svg>
+        </div>
+        <div class="proj-glow"></div>
+        <div class="proj-content">
+          <div class="proj-tags">
+            <span class="proj-tag">Featured · 2024</span>
+            <span class="proj-tag">Fintech</span>
+            <span class="proj-tag">Full Stack</span>
+            <span class="proj-tag">AI-Powered</span>
+          </div>
+          <div class="proj-info">
+            <div class="proj-num">01</div>
+            <div class="proj-name">NovaPay — Next-Gen Payment Empire</div>
+            <div class="proj-desc">Complete design and engineering of a fintech platform processing ₹100Cr+ monthly.
+              AI-driven fraud detection, real-time analytics, and a UI so beautiful that investors use it in pitch
+              decks.</div>
+            <div class="proj-meta">
+              <span class="proj-result">↑ 4.2x conversions · ₹50Cr ARR</span>
+              <div class="proj-arrow-btn">↗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-mega reveal" style="transition-delay:.1s">
+        <div class="proj-card">
+          <div class="proj-bg" style="--bg1:#0A0614;--bg2:#160A22">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.3" viewBox="0 0 600 400"
+              preserveAspectRatio="xMidYMid slice">
+              <circle cx="450" cy="200" r="250" fill="none" stroke="#7B2FFF" stroke-width=".5" />
+              <circle cx="450" cy="200" r="180" fill="none" stroke="#FF2D78" stroke-width=".5" />
+              <circle cx="450" cy="200" r="110" fill="rgba(123,47,255,.08)" />
+            </svg>
+          </div>
+          <div class="proj-glow"></div>
+          <div class="proj-content">
+            <div class="proj-tags"><span class="proj-tag">E-Commerce</span><span class="proj-tag">Shopify</span></div>
+            <div class="proj-info">
+              <div class="proj-num">02</div>
+              <div class="proj-name">Aurum Luxury Fashion</div>
+              <div class="proj-desc">Ultra-premium fashion brand identity and Shopify store. 340% revenue growth in 6
+                months.</div>
+              <div class="proj-meta"><span class="proj-result">↑ 340% revenue</span>
+                <div class="proj-arrow-btn">↗</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-bg" style="--bg1:#060F0A;--bg2:#0A1A10">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.3" viewBox="0 0 600 400"
+              preserveAspectRatio="xMidYMid slice">
+              <rect x="100" y="80" width="400" height="240" fill="none" stroke="#00FFEA" stroke-width=".5" rx="4" />
+              <rect x="140" y="120" width="320" height="160" fill="none" stroke="rgba(0,255,234,.4)" stroke-width=".5"
+                rx="2" />
+              <line x1="100" y1="200" x2="500" y2="200" stroke="rgba(0,255,234,.2)" stroke-width=".5" />
+            </svg>
+          </div>
+          <div class="proj-glow" style="--glow-color:rgba(0,255,234,.2)"></div>
+          <div class="proj-content">
+            <div class="proj-tags"><span class="proj-tag">SaaS</span><span class="proj-tag">React</span></div>
+            <div class="proj-info">
+              <div class="proj-num">03</div>
+              <div class="proj-name">Orbi Analytics Platform</div>
+              <div class="proj-desc">B2B data platform that turns complex insights into stunning visual stories. 50K+
+                users.</div>
+              <div class="proj-meta"><span class="proj-result">50K+ users · Series A</span>
+                <div class="proj-arrow-btn">↗</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-mega reveal" style="transition-delay:.15s">
+        <div class="proj-card">
+          <div class="proj-bg" style="--bg1:#0A0A06;--bg2:#1A1808">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.3" viewBox="0 0 600 400"
+              preserveAspectRatio="xMidYMid slice">
+              <polygon points="300,40 540,360 60,360" fill="none" stroke="#FFD700" stroke-width=".5" />
+              <polygon points="300,100 480,340 120,340" fill="none" stroke="rgba(255,215,0,.4)" stroke-width=".5" />
+              <circle cx="300" cy="280" r="60" fill="rgba(255,215,0,.06)" />
+            </svg>
+          </div>
+          <div class="proj-content">
+            <div class="proj-tags"><span class="proj-tag">Startup</span><span class="proj-tag">Branding</span></div>
+            <div class="proj-info">
+              <div class="proj-num">04</div>
+              <div class="proj-name">Verdant Climate Tech</div>
+              <div class="proj-desc">Brand identity & digital presence that helped a climate startup raise ₹18Cr in
+                funding.</div>
+              <div class="proj-meta"><span class="proj-result">₹18Cr funded</span>
+                <div class="proj-arrow-btn">↗</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-bg" style="--bg1:#0A0614;--bg2:#06080F">
+            <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.3" viewBox="0 0 600 400"
+              preserveAspectRatio="xMidYMid slice">
+              <circle cx="300" cy="200" r="160" fill="none" stroke="#FF2D78" stroke-width=".5" stroke-dasharray="8 4" />
+              <circle cx="300" cy="200" r="100" fill="none" stroke="rgba(255,45,120,.5)" stroke-width=".5" />
+              <circle cx="300" cy="200" r="40" fill="rgba(255,45,120,.1)" />
+            </svg>
+          </div>
+          <div class="proj-content">
+            <div class="proj-tags"><span class="proj-tag">Mobile App</span><span class="proj-tag">React Native</span>
+            </div>
+            <div class="proj-info">
+              <div class="proj-num">05</div>
+              <div class="proj-name">Helix Fitness App</div>
+              <div class="proj-desc">4.9⭐ health app with 80K+ downloads. Gamified experience that people can't put
+                down.</div>
+              <div class="proj-meta"><span class="proj-result">80K+ downloads</span>
+                <div class="proj-arrow-btn">↗</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════ SERVICES ═════════════════ -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="services-title-wrap reveal">
+        <div class="sec-badge">What I Offer</div>
+        <h2 class="sec-title">
+          Services that<br><span class="v">print</span> <span class="g">money.</span>
+        </h2>
+      </div>
+      <div class="svc-grid">
+        <div class="svc-card reveal">
+          <div class="svc-num">// 01</div>
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 72 72" fill="none">
+              <polygon points="36,4 68,20 68,52 36,68 4,52 4,20" stroke="#7B2FFF" stroke-width="1.5"
+                fill="rgba(123,47,255,.08)" />
+              <polygon points="36,16 56,26 56,46 36,56 16,46 16,26" stroke="#FF2D78" stroke-width="1" fill="none"
+                opacity=".5" />
+              <circle cx="36" cy="36" r="10" fill="#7B2FFF" fill-opacity=".3" stroke="#7B2FFF" />
+            </svg>
+          </div>
+          <div class="svc-name">Brand Identity</div>
+          <div class="svc-desc">Complete visual systems that make you impossible to forget. Strategy to final assets — I
+            handle everything.</div>
+          <div class="svc-list">
+            <div class="svc-li">Logo & Visual Identity System</div>
+            <div class="svc-li">Typography & Color Palette</div>
+            <div class="svc-li">Brand Strategy & Positioning</div>
+            <div class="svc-li">Full Brand Guidelines PDF</div>
+            <div class="svc-li">Social Media & Print Kit</div>
+          </div>
+          <div class="svc-price">₹35,000<small>Starting from</small></div>
+        </div>
+
+        <div class="svc-card reveal" style="transition-delay:.1s">
+          <div class="svc-num">// 02</div>
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 72 72" fill="none">
+              <rect x="6" y="6" width="60" height="60" stroke="#00FFEA" stroke-width="1.5" fill="rgba(0,255,234,.05)" />
+              <rect x="14" y="14" width="44" height="44" stroke="rgba(0,255,234,.4)" stroke-width="1" fill="none" />
+              <line x1="6" y1="24" x2="66" y2="24" stroke="#00FFEA" stroke-width=".8" opacity=".5" />
+              <circle cx="16" cy="15" r="3" fill="#00FFEA" />
+              <circle cx="26" cy="15" r="3" fill="rgba(0,255,234,.4)" />
+              <circle cx="36" cy="15" r="3" fill="rgba(0,255,234,.2)" />
+            </svg>
+          </div>
+          <div class="svc-name">Web Design & Dev</div>
+          <div class="svc-desc">High-performance websites that convert like machines. Pixel-perfect, blazing fast,
+            SEO-first.</div>
+          <div class="svc-list">
+            <div class="svc-li">Custom UI/UX Design (Figma)</div>
+            <div class="svc-li">Next.js / React Development</div>
+            <div class="svc-li">CMS & E-Commerce Integration</div>
+            <div class="svc-li">Core Web Vitals Optimization</div>
+            <div class="svc-li">3 Months Post-Launch Support</div>
+          </div>
+          <div class="svc-price">₹55,000<small>Starting from</small></div>
+        </div>
+
+        <div class="svc-card reveal" style="transition-delay:.2s">
+          <div class="svc-num">// 03</div>
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 72 72" fill="none">
+              <circle cx="36" cy="36" r="30" stroke="#FFD700" stroke-width="1.5" fill="rgba(255,215,0,.05)" />
+              <circle cx="36" cy="36" r="20" stroke="rgba(255,215,0,.5)" stroke-width="1" fill="none" />
+              <circle cx="36" cy="36" r="8" fill="#FFD700" fill-opacity=".3" stroke="#FFD700" />
+              <line x1="36" y1="6" x2="36" y2="18" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="36" y1="54" x2="36" y2="66" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="6" y1="36" x2="18" y2="36" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" />
+              <line x1="54" y1="36" x2="66" y2="36" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="svc-name">UI/UX Design</div>
+          <div class="svc-desc">User-first product design. Research-backed, conversion-optimized, and breathtakingly
+            beautiful.</div>
+          <div class="svc-list">
+            <div class="svc-li">User Research & Journey Mapping</div>
+            <div class="svc-li">Wireframes & Information Architecture</div>
+            <div class="svc-li">High-Fidelity UI Design (Figma)</div>
+            <div class="svc-li">Interactive Prototype & Handoff</div>
+            <div class="svc-li">Design System & Component Library</div>
+          </div>
+          <div class="svc-price">₹28,000<small>Starting from</small></div>
+        </div>
+
+        <div class="svc-card reveal" style="transition-delay:.3s">
+          <div class="svc-num">// 04</div>
+          <div class="svc-icon-wrap">
+            <svg viewBox="0 0 72 72" fill="none">
+              <polygon points="36,8 64,24 64,48 36,64 8,48 8,24" fill="none" stroke="#FF2D78" stroke-width="1.5" />
+              <polyline points="20,36 30,26 40,34 52,22" stroke="#7B2FFF" stroke-width="2" stroke-linecap="round"
+                fill="none" />
+              <circle cx="52" cy="22" r="4" fill="#7B2FFF" />
+            </svg>
+          </div>
+          <div class="svc-name">Full Stack Dev</div>
+          <div class="svc-desc">End-to-end application development. From pixel-perfect frontend to bulletproof backend
+            systems.</div>
+          <div class="svc-list">
+            <div class="svc-li">React / Next.js / Node.js</div>
+            <div class="svc-li">Database Design & Architecture</div>
+            <div class="svc-li">REST API & GraphQL Development</div>
+            <div class="svc-li">AWS / Vercel Cloud Deployment</div>
+            <div class="svc-li">Performance & Security Audit</div>
+          </div>
+          <div class="svc-price">₹80,000<small>Starting from</small></div>
+        </div>
+
+        <div class="svc-card reveal" style="transition-delay:.15s;grid-column:1/-1">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:center">
+            <div>
+              <div class="svc-num">// 05</div>
+              <div class="svc-name">Complete Digital Transformation</div>
+              <div class="svc-desc">Brand + Web + App + Motion + Strategy. The ultimate package for brands ready to
+                dominate their industry.</div>
+            </div>
+            <div class="svc-list">
+              <div class="svc-li">Everything in all above packages</div>
+              <div class="svc-li">Dedicated Project Manager</div>
+              <div class="svc-li">Weekly Progress Calls</div>
+              <div class="svc-li">6 Months Priority Support</div>
+              <div class="svc-li">Growth Analytics Dashboard</div>
+            </div>
+            <div style="text-align:right">
+              <div class="svc-price" style="font-size:48px">₹2,50,000<small>Complete Package</small></div>
+              <a href="#contact" class="btn-primary-mega" style="margin-top:24px;display:inline-flex">
+                Claim This Offer <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════ TESTIMONIALS ═════════════════ -->
+  <section class="testi">
+    <div class="testi-inner">
+      <div class="sec-badge reveal">Social Proof</div>
+      <h2 class="sec-title reveal">They <span class="v">trust</span><br><span class="g">Koushik.</span></h2>
+
+      <div class="testi-featured reveal" style="margin-top:64px">
+        <p class="tf-text">"Koushik Barman is not a designer. He's not a developer. He's a <em>digital weapon</em>. Our
+          product launch with his work generated ₹2 Crore in the first week alone. If you're not hiring him, your
+          competitor will."</p>
+        <div class="tf-author">
+          <div class="tf-av">RB</div>
+          <div>
+            <div class="tf-stars">★★★★★</div>
+            <div class="tf-name">Rahul Bose</div>
+            <div class="tf-role">CEO, NovaTech Solutions · ₹200Cr Company</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-grid" style="margin-top:2px">
+        <div class="tc reveal">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"We tried 4 agencies before Koushik. None came close. He rebuilt our entire brand in 3
+            weeks and our investor meetings went from 20% to 80% close rate. Insane ROI."</p>
+          <div class="tc-author">
+            <div class="tc-av">PM</div>
+            <div>
+              <div class="tc-name">Priya Mukherjee</div>
+              <div class="tc-role">Founder, Aurum Collective</div>
+            </div>
+          </div>
+        </div>
+        <div class="tc reveal" style="transition-delay:.1s">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"Our app's conversion rate went from 2.1% to 8.7% after Koushik redesigned the onboarding.
+            In SaaS, that's the difference between survival and dominance."</p>
+          <div class="tc-author">
+            <div class="tc-av">AD</div>
+            <div>
+              <div class="tc-name">Arjun Das</div>
+              <div class="tc-role">CTO, Orbi Analytics</div>
+            </div>
+          </div>
+        </div>
+        <div class="tc reveal" style="transition-delay:.15s">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"The website Koushik built literally crashed our server on day 1 because of traffic. Best
+            problem we've ever had. 300% increase in inbound leads overnight."</p>
+          <div class="tc-author">
+            <div class="tc-av">SK</div>
+            <div>
+              <div class="tc-name">Suresh Kumar</div>
+              <div class="tc-role">Director, Verdant Technologies</div>
+            </div>
+          </div>
+        </div>
+        <div class="tc reveal" style="transition-delay:.2s">
+          <div class="tc-stars">★★★★★</div>
+          <p class="tc-text">"I've worked with teams in the US, Europe, and Singapore. Koushik's quality rivals the best
+            studios in the world — at a fraction of the cost. Hire him before his rates go up."</p>
+          <div class="tc-author">
+            <div class="tc-av">MT</div>
+            <div>
+              <div class="tc-name">Maria Torres</div>
+              <div class="tc-role">VP Product, TechFlow Global</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════════════ CONTACT ═════════════════ -->
+  <section class="contact" id="contact">
+    <div class="contact-ghost">KOUSHIK</div>
+    <div class="contact-inner">
+      <div class="reveal">
+        <h2 class="contact-mega-title">
+          <span class="cmt-1">LET'S</span>
+          <span class="cmt-2">CREATE</span>
+          <span class="cmt-3">MAGIC.</span>
+        </h2>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-left">
+          <div class="cl-head">// Get In Touch</div>
+          <div class="ci">
+            <div class="ci-icon">✉</div>
+            <div>
+              <div class="ci-label">Email</div><a href="mailto:barmankoushik222@gmail.com"
+                class="ci-val">barmankoushik222@gmail.com</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">☏</div>
+            <div>
+              <div class="ci-label">Phone / WhatsApp</div><a href="tel:+917679485884" class="ci-val">+91 76794 85884</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">◎</div>
+            <div>
+              <div class="ci-label">Location</div><span class="ci-val">India · Remote Worldwide</span>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">⚡</div>
+            <div>
+              <div class="ci-label">Response Time</div><span class="ci-val">Within 8 Hours</span>
+            </div>
+          </div>
+          <div class="avail-banner">
+            <div class="avail-pulse"></div>
+            <div class="avail-text">Currently accepting 2 new projects for Q2 2025</div>
+          </div>
+        </div>
+        <div class="contact-form-wrap">
+          <div class="cf">
+            <div class="cf-group">
+              <div class="cf-f"><label>Your Name</label><input type="text" placeholder="Full Name"></div>
+              <div class="cf-f"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+            </div>
+            <div class="cf-group">
+              <div class="cf-f">
+                <label>Service</label>
+                <select>
+                  <option value="" disabled selected>Select a service</option>
+                  <option>Brand Identity — from ₹35,000</option>
+                  <option>Web Design & Dev — from ₹55,000</option>
+                  <option>UI/UX Design — from ₹28,000</option>
+                  <option>Full Stack Dev — from ₹80,000</option>
+                  <option>Complete Package — ₹2,50,000</option>
+                </select>
+              </div>
+              <div class="cf-f">
+                <label>Budget</label>
+                <select>
+                  <option value="" disabled selected>Your budget range</option>
+                  <option>₹25,000 – ₹60,000</option>
+                  <option>₹60,000 – ₹1,50,000</option>
+                  <option>₹1,50,000 – ₹5,00,000</option>
+                  <option>₹5,00,000+</option>
+                </select>
+              </div>
+            </div>
+            <div class="cf-f"><label>Project Vision</label><textarea
+                placeholder="Tell me everything about your project, your goals, your dream outcome..."></textarea></div>
+            <button class="cf-submit" onclick="sendMsg(this)">
+              <span>Launch My Project</span> ✦
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="f-logo">KOUSHIK <span class="v">BARMAN</span></div>
+      <div class="f-copy">
+        © 2025 Koushik Barman. All Rights Reserved.<br>
+        <span style="color:var(--violet)">Crafted with obsession ✦ India</span>
+      </div>
+      <div class="f-socials">
+        <a href="#" class="f-soc">𝔹</a>
+        <a href="#" class="f-soc">𝔻</a>
+        <a href="#" class="f-soc">𝕃</a>
+        <a href="#" class="f-soc">𝔾</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ══ LOADING ══ */
+    const lbar = document.getElementById('lbar');
+    const lpct = document.getElementById('lpct');
+    const loader = document.getElementById('loader');
+    let pct = 0;
+    const lInt = setInterval(() => {
+      pct += Math.random() * 4 + 1;
+      if (pct >= 100) { pct = 100; clearInterval(lInt); setTimeout(() => { loader.classList.add('done') }, 400) }
+      lbar.style.width = pct + '%';
+      lpct.textContent = Math.floor(pct) + '%';
+    }, 40);
+
+    /* ══ PARTICLE UNIVERSE ══ */
+    const cv = document.getElementById('universe');
+    const ctx = cv.getContext('2d');
+    let W, H, particles = [];
+    function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight }
+    resize();
+    window.addEventListener('resize', resize);
+
+    class Particle {
+      constructor() { this.reset() }
+      reset() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.z = Math.random() * W;
+        this.px = this.x; this.py = this.y;
+        this.size = Math.random() * 2 + 0.5;
+        this.hue = Math.random() < .33 ? 270 : Math.random() < .5 ? 320 : 180;
+        this.speed = Math.random() * .4 + .1;
+        this.opacity = Math.random() * .6 + .2;
+        this.vx = (Math.random() - .5) * .3;
+        this.vy = (Math.random() - .5) * .3;
+      }
+      update() {
+        this.px = this.x; this.py = this.y;
+        this.x += this.vx; this.y += this.vy;
+        if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+        this.opacity -= .001;
+        if (this.opacity < 0) { this.reset(); this.opacity = Math.random() * .6 + .2 }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${this.hue},100%,70%,${this.opacity})`;
+        ctx.fill();
+        /* trail */
+        ctx.beginPath();
+        ctx.moveTo(this.px, this.py); ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = `hsla(${this.hue},100%,70%,${this.opacity * .5})`;
+        ctx.lineWidth = this.size * .5; ctx.stroke();
+      }
+    }
+    for (let i = 0; i < 180; i++)particles.push(new Particle());
+
+    /* Connections */
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 100) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(123,47,255,${.15 * (1 - d / 100)})`;
+            ctx.lineWidth = .5; ctx.stroke();
+          }
+        }
+      }
+    }
+
+    /* Mouse interaction */
+    let mx = W / 2, my = H / 2;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY });
+
+    function animParticles() {
+      ctx.clearRect(0, 0, W, H);
+      /* mouse glow */
+      const mg = ctx.createRadialGradient(mx, my, 0, mx, my, 200);
+      mg.addColorStop(0, 'rgba(123,47,255,.06)'); mg.addColorStop(1, 'transparent');
+      ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
+      drawConnections();
+      particles.forEach(p => {
+        /* mouse attraction */
+        const dx = mx - p.x, dy = my - p.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 200) { p.vx += dx / d * .02; p.vy += dy / d * .02 }
+        p.vx *= .99; p.vy *= .99;
+        p.update(); p.draw();
+      });
+      requestAnimationFrame(animParticles);
+    }
+    animParticles();
+
+    /* ══ CURSOR ══ */
+    const dot = document.getElementById('cur-dot');
+    const aura = document.getElementById('cur-aura');
+    let cdx = 0, cdy = 0, ax = 0, ay = 0;
+    document.addEventListener('mousemove', e => {
+      cdx = e.clientX; cdy = e.clientY;
+      dot.style.left = cdx + 'px'; dot.style.top = cdy + 'px';
+    });
+    (function curLoop() {
+      ax += (cdx - ax) * .12; ay += (cdy - ay) * .12;
+      aura.style.left = ax + 'px'; aura.style.top = ay + 'px';
+      requestAnimationFrame(curLoop);
+    })();
+    document.querySelectorAll('a,button,.proj-card,.proj-wide,.svc-card,.tc,.testi-featured').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hov'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hov'));
+    });
+
+    /* Glow follow on project cards */
+    document.querySelectorAll('.proj-card,.proj-wide').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width * 100) + '%';
+        const y = ((e.clientY - r.top) / r.height * 100) + '%';
+        card.querySelector('.proj-glow').style.setProperty('--mx', x);
+        card.querySelector('.proj-glow').style.setProperty('--my', y);
+      });
+    });
+
+    /* ══ SCROLL ══ */
+    const prog = document.getElementById('sprog');
+    window.addEventListener('scroll', () => {
+      const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      prog.style.width = p + '%';
+      document.getElementById('nav').classList.toggle('glass', window.scrollY > 80);
+    });
+
+    /* ══ REVEAL ══ */
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on') });
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* ══ COUNT UP ══ */
+    function countUp(el, to) {
+      let n = 0; const step = to / 60;
+      const t = setInterval(() => {
+        n = Math.min(n + step, to);
+        el.textContent = Math.floor(n);
+        if (n >= to) clearInterval(t);
+      }, 16);
+    }
+    const co = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('[data-to]').forEach(el => {
+            countUp(el, parseInt(el.dataset.to));
+          });
+          co.unobserve(e.target);
+        }
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll('.hero-stats').forEach(el => co.observe(el));
+
+    /* ══ SVG RADIAL SKILL BARS ══ */
+    const sro = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-circle-fill').forEach(circle => {
+            const total = 213.6;
+            const offset = parseFloat(circle.dataset.dash) || 0;
+            setTimeout(() => {
+              circle.style.strokeDashoffset = offset;
+            }, 300);
+          });
+          sro.unobserve(e.target);
+        }
+      });
+    }, { threshold: .3 });
+    document.querySelectorAll('.skill-radials').forEach(el => sro.observe(el));
+
+    /* ══ FORM ══ */
+    function sendMsg(btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span>✔ Message Received!</span> ✦';
+      btn.style.background = 'linear-gradient(135deg,#00FFEA,#7B2FFF)';
+      setTimeout(() => { btn.innerHTML = orig; btn.style.background = '' }, 3500);
+    }
+
+    /* ══ SMOOTH REVEAL DELAY STAGGER ══ */
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      if (!el.style.transitionDelay) el.style.transitionDelay = (i % 4 * .1) + 's';
+    });
+  </script>
+</body>
+
+</html>
